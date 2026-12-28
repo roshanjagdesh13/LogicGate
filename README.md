@@ -1,10 +1,11 @@
 # LogicGate
 
+**3,356 Logic Valley levels · 89 Premium Problems · 1,446 Job Problems**<br>
+An offline Android app for learning algorithms through puzzles. Answers are checked on the device, which also saves progress and notes.
+
 [![LogicGate for Android showing the Two Sum walkthrough and Premium Problems path](docs/LogicGate-cover.png)](docs/LogicGate-cover.png)
 
 *Interface previews from the LogicGate Stitch designs.*
-
-Learn programming logic through offline puzzles on Android. Explore 3,356 Logic Valley levels, 89 Premium Problems and 1,446 Job Problems across 200 companies.
 
 **[Download LogicGate.apk](https://github.com/roshanjagdesh13/LogicGate/raw/HEAD/LogicGate.apk)** · [SHA-256 checksum](LogicGate.apk.sha256)
 
