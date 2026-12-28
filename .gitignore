@@ -1,0 +1,16 @@
+/build/
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.apk
+!/LogicGate.apk
+*.idsig
+*.zip
+*.log
+.env*
+local.properties
+.gradle/
+.idea/
+*.iml
