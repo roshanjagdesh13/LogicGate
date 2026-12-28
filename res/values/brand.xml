@@ -1,0 +1,13 @@
+<resources>
+ <string name="app_name">LogicGate</string>
+ <style name="LogicGate" parent="android:style/Theme.Material.Light.NoActionBar">
+  <item name="android:windowBackground">#FAF8F5</item>
+  <item name="android:colorAccent">#0E5A5E</item>
+  <item name="android:windowLightStatusBar">true</item>
+  <item name="android:statusBarColor">#FAF8F5</item>
+  <item name="android:navigationBarColor">#0E5A5E</item>
+ </style>
+ <style name="Launch" parent="@style/LogicGate">
+  <item name="android:windowBackground">@drawable/launch</item>
+ </style>
+</resources>

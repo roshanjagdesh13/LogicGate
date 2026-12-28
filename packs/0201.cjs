@@ -1,0 +1,70 @@
+exports.first=201;exports.last=300
+exports.make=function make(id,C){
+const {r,seq,pick,join,sum,sort,uniq,rev,yes,max,min,shuffle,sub,perm,str,chunks}=C
+const a=seq(6,()=>1+r(6)),s=join(a),b=sort(a),w=str(6),d=shuffle('123456789').slice(0,6).map(Number),k=1+r(4),x=1+r(89),y=2+r(8)
+const f=(q,h,i,o)=>[q,h,String(i),String(o)],cat=p=>join(p)||'X',count=(p,t)=>[...p].filter(v=>v===t).length,abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ',prime=v=>v>1&&!seq(Math.floor(Math.sqrt(v))-1,i=>i+2).some(j=>v%j===0),bits=x.toString(2),ds=join(d),slash=q=>q.join('/'),rows=q=>slash(q.match(/.../g)),grid=str(9,'01')
+const col=v=>v>26?col(Math.floor((v-1)/26))+abc[(v-1)%26]:abc[v-1]
+const digits=p=>[...String(p)].map(Number)
+switch(id){
+case 201:return f('Enter the decimal result of bitwise AND for all integers in this inclusive range.','Only the shared binary prefix survives. Set every later bit to zero.',x+'–'+(x+k),seq(k+1,i=>x+i).reduce((u,v)=>u&v))
+case 202:{let p=x,seen=new Set;while(p!==1&&!seen.has(p)){seen.add(p);p=sum(digits(p).map(i=>i*i))}return f('Repeatedly sum the squares of the digits. Will you reach 1? Y or N.','Write down previous totals. Repeating one means an endless loop.',x,yes(p===1))}
+case 203:return f('Unlink every node equal to the last value after /. Join survivors, X for none.','Reconnect around each deletion, even if several targets are adjacent.',s+'/'+k,cat(a.filter(v=>v!==k)))
+case 204:return f('Count primes strictly below the gate number.','Start at two. Cross out every larger multiple of each surviving number.',x,seq(x).filter(prime).length)
+case 205:case 290:{let p=w.slice(0,4),t=str(4),sig=u=>[...u].map(v=>u.indexOf(v)).join('')
+return f(id===205?'Can a one-to-one renaming of letters transform the first word into the second? Y or N.':'Does each symbol map to one distinct word consistently? Y or N.','Replace each item by its first position. Compare the two position patterns.',p+' / '+(id===205?t:[...t].map(v=>({A:'cat',B:'dog',C:'ox'})[v]).join(' ')),yes(sig(p)===sig(t)))}
+case 206:return f('Reverse this linked chain. Enter values from the new head.','Save the next node before pointing the current one at its predecessor.',s,rev(s))
+case 207:case 210:{let z=shuffle(perm([1,2,3,4]).map(v=>join(v.slice(0,2))).filter((v,i,l)=>l.indexOf(v)===i)).slice(0,4),p=perm([1,2,3,4]).map(join).filter(t=>z.every(([u,v])=>t.indexOf(u)<t.indexOf(v))).sort()
+return f(id===207?'Each pair says first course before second. Can all four be taken? Y or N.':'Each pair says first course before second. Build the smallest valid order of 1234. X for impossible.','Select the smallest course with no unmet prerequisites. A cycle leaves no available course.',z.join(' '),id===207?yes(p.length):p[0]||'X')}
+case 208:case 211:{let u=seq(4,()=>str(3)),p=id===208?str(2):pick([str(1)+'.'+str(1),'.'+str(2)]);return f(id===208?'Count listed words starting with the query after /.':'Count listed words matching the query after /. Dot means any one letter.','Follow the letters from left to right. At each position discard mismatches. Count repeats.',u.join(' ')+' / '+p,u.filter(v=>new RegExp('^'+p).test(v)).length)}
+case 209:{let t=x%15+2;return f('Find shortest continuous length with sum at least the target. Use 0 if none.','Add from the right then shrink from the left while the sum still qualifies.',s+'/'+t,chunks(a).filter(p=>sum(p)>=t).sort((a,b)=>a.length-b.length)[0]?.length||0)}
+case 212:{let z=seq(3,()=>str(3)),p=perm(seq(6)).map(l=>l.slice(0,3)).filter(l=>l.slice(1).every((v,i)=>Math.abs(v%3-l[i]%3)+Math.abs((v/3|0)-(l[i]/3|0))===1)).map(l=>join(l.map(i=>w[i])))
+return f('Count distinct listed words traceable on the two rows. Share edges, never reuse a tile.','Follow matching prefixes. A failed route does not exclude another starting cell.',rows(w)+' : '+z.join(' '),uniq(z).filter(u=>p.includes(u)).length)}
+case 213:case 226:case 230:case 257:case 297:return require('./0160.cjs').make(id,C)
+case 214:{let t=seq(7,i=>rev(w.slice(6-i))+w).find(z=>z===rev(z));return f('Prepend the fewest letters needed to form a mirror. Enter the whole result.','Keep the longest mirrored prefix. Copy the rest backwards to the front.',w,t)}
+case 215:return f('Return the requested largest digit, counting ties separately from 1.','Sort descending and keep duplicates.',s+' #'+k,b.at(-k))
+case 216:{let n=6+x%16;return f('How many groups of three different digits 1–9 sum to this target?','Choose increasing digits to avoid counting other orders.',n,sub(seq(9,i=>i+1),3).filter(p=>sum(p)===n).length)}
+case 217:case 219:case 220:{let width=id===217?6:k,gap=id===220?1:0;return f(id===217?'Does any digit occur twice or more? Y or N.':'Do two positions within the given distance have '+(gap?'values differing by at most one':'the same value')+'? Y or N.','Move a window over recent values. Compare before adding the current tile.',s+(id===217?'':' / '+width),yes(a.some((v,i)=>a.slice(Math.max(i-width,0),i).some(u=>Math.abs(u-v)<=gap))))}
+case 218:{let p=seq(3,i=>[i,i+1+a[i]%3,a[i+3]]);return f('Each building gives start, end and height. Join skyline heights at positions 0–4. End is excluded.','At each position keep the tallest building still covering it. Ground is zero.',p.map(join).join(' '),join(seq(5,i=>max([0,...p.map(([l,u,h])=>l<=i&&i<u?h:0)]))))}
+case 221:return f('Find the area of the largest all-ones square.','A square grows only if its top, left and diagonal neighbors can all support it.',rows(grid),!grid.includes('0')?9:[0,1,3,4].some(i=>[0,1,3,4].every(j=>grid[i+j]==='1'))?4:+grid.includes('1'))
+case 222:{let v=1+r(7);return f('Count occupied nodes in this complete tree. X marks a missing node.','All rows before the last are full. Add the occupied prefix of the final row.',(s+'7').slice(0,v).padEnd(7,'X').replace(/(.)(..)(....)/,'$1/$2/$3'),v)}
+case 223:{let p=k,q=y%5;return f('Two 4×4 squares have lower left corners at the origin and at the displayed coordinates. Find total covered area.','Add both areas. Subtract overlap width times overlap height.',p+','+q,32-(4-p)*(4-q))}
+case 224:return f('Evaluate the expression.','Subtraction outside a group reverses both signs inside.',x+'−('+k+'−'+y+')',x-k+y)
+case 225:case 232:case 284:{let out=id===225?rev(s):s
+return f(id===225?'Two queues emulate a stack. Push digits left to right. Join the next indicated number of pops.':id===232?'Two stacks emulate a queue. Enqueue left to right. Join the indicated number of removals.':'Peek, advance once, then peek again after skipping the specified count. Join the two peek values.',id===225?'Rotate earlier entries behind the newest one.':id===232?'Transferring a whole stack reverses its order.':'A peek leaves the cursor in place. Advancing consumes one item.',s+' / '+k,id===284?s.slice(k,k+2):out.slice(0,k))}
+case 227:return f('Evaluate using normal arithmetic precedence.','Multiplication takes priority over addition.',x+'+'+k+'×'+y,x+k*y)
+case 228:{let p=sort(d);return f('Count consecutive runs in the sorted sequence.','Every gap larger than one starts a new range.',join(p),1+p.slice(1).filter((v,i)=>v>p[i]+1).length)}
+case 229:return f('Join digits occurring strictly more than a third of the time, ascending. X for none.','For six tiles a value needs at least three appearances.',s,cat(uniq(b).filter(v=>count(a,v)>2)))
+case 231:case 292:{let v=pick([x,2**k]);return id===231?f('Is this a power of two? Y or N.','A positive power of two has just one set bit.',v,yes(!(v&(v-1)))):f('Take 1–3 stones per turn. Taking the last wins. Can the first player force a win? Y or N.','If you leave a multiple of four, you can restore that pattern after every reply.',x,yes(x%4))}
+case 233:return f('Count occurrences of digit 1 from 1 through this number.','Count units and tens separately. Eleven contributes twice.',x,count(join(seq(x,i=>i+1)),'1'))
+case 234:{let p=pick([s,s.slice(0,3)+rev(s.slice(0,3))]);return f('Does this linked list read identically backward? Y or N.','Reverse the second half and compare corresponding nodes.',p,yes(p===rev(p)))}
+case 235:case 236:{let v=id===235?'4261357':ds+'0',p=shuffle(seq(7)).slice(0,2)
+function path(i){return i?[i,...path((i-1)>>1)]:[0]}
+return f('Find the deepest common ancestor of the two selected values. A node counts as its own ancestor.','Rows run from top to bottom. Follow both parent paths and find their first shared node.',v[0]+'/'+v.slice(1,3)+'/'+v.slice(3)+' : '+join(p.map(i=>v[i])),v[path(p[0]).find(i=>path(p[1]).includes(i))])}
+case 237:return f('Remove the specified non-tail position from this chain, counting from 1. Enter the remaining values.','Copy the next value over this node, then bypass that next node.',ds+' #'+k,ds.slice(0,k-1)+ds.slice(k))
+case 238:return f('For the marked position from 1, multiply all the other digits.','Combine products strictly to the left and right.',s+' #'+k,a.reduce((p,v,i)=>i===k-1?p:p*v,1))
+case 239:return f('Slide a window of the indicated length. Join its maximums.','Drop expired positions and remove any smaller candidate behind a newer larger value.',s+' / '+k,join(seq(7-k,i=>max(a.slice(i,i+k)))))
+case 240:{let z=sort(d);return f('Rows and columns increase. Is the target present? Y or N.','Start top right. Move left if too high and down if too low.',rows(join([z[0],z[1],z[4],z[2],z[3],z[5]]))+' / '+y,yes(d.includes(y)))}
+case 241:return f('Insert one pair of parentheses to maximize the expression.','Compare doing the subtraction first with doing the multiplication first.',x+'−'+y+'×'+k,Math.max((x-y)*k,x-y*k))
+case 242:{let v=pick([join(shuffle(w)),str(6)]);return f('Can rearranging the first word create the second? Y or N.','Compare each letter count including repeats.',w+'/'+v,yes(join([...w].sort())===join([...v].sort())))}
+case 258:{let v=x*23,z=v;while(z>=10)z=sum(digits(z));return f('Add the digits repeatedly until one remains.','Replace the number with each new digit total.',v,z)}
+case 260:{let [i,j,m,n]=d;return f('Join the two unpaired digits in increasing order.','Cancel identical pairs. Two different singletons remain.',join(shuffle([i,i,j,j,m,n])),join(sort([m,n])))}
+case 262:{let p=str(6,'BCF');return f('B means banned, C canceled, F finished. Enter the cancellation rate among eligible trips as a reduced fraction, including /1.','Remove banned trips first. Divide both counts by their greatest shared divisor.',p==='BBBBBB'?'FFFFFB':p,(()=>{let n=count(p,'C'),m=n+count(p,'F');if(!m)return '0/1';let g=max(seq(m,i=>i+1).filter(i=>!(m%i||n%i)));return n/g+'/'+m/g})())}
+case 263:case 264:{function good(t){for(let i of [2,3,5])while(t%i===0)t/=i;return t===1}
+if(id===263)return f('Are all prime factors among 2, 3 and 5? Include 1. Y or N.','Divide out those three factors repeatedly. Check if anything but one remains.',x,yes(good(x)))
+let i=1+r(24);return f('Find the ranked positive number whose only prime factors are 2, 3 and 5. Start with 1 at rank 1.','Multiply earlier values by each allowed factor and take the next unused minimum.',i,seq(100,j=>j+1).filter(good)[i-1])}
+case 268:{let p=shuffle('0123456');return f('Which value from 0 through 6 is missing?','Subtract the shown sum from 21.',join(p.slice(1)),p[0])}
+case 273:{let l='ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE THIRTEEN FOURTEEN FIFTEEN SIXTEEN SEVENTEEN EIGHTEEN NINETEEN'.split(' '),t=['','','TWENTY','THIRTY','FORTY','FIFTY','SIXTY','SEVENTY','EIGHTY','NINETY'];return f('Convert the number to English. Enter the first letter of each word.','Numbers below twenty have one word. Otherwise separate tens and nonzero units.',x,x<20?l[x][0]:t[Math.floor(x/10)][0]+(x%10?l[x%10][0]:''))}
+case 274:case 275:return f('Find the largest h with at least h papers each cited h times or more.','Sort descending. Keep the last rank whose count reaches its rank.',id===274?s:join(b),max(seq(7).filter(i=>a.filter(v=>v>=i).length>=i)))
+case 278:{let i=r(8);return f('G means good and B means broken. Find the first broken release counting from 1.','Check the middle. A broken release rules out everything later as the first failure.','G'.repeat(i)+'B'.repeat(8-i),i+1)}
+case 279:{let z=[0];for(let i=1;i<=x;i++)z[i]=1+min(seq(Math.floor(Math.sqrt(i)),j=>z[i-(j+1)**2]));return f('Give the fewest positive squares summing to the target. Repeats allowed.','Try every possible first square and reuse the minimum for the remaining amount.',x,z[x])}
+case 282:{let [i,j,h]=a,p=[i+j+h,i+j-h,i+j*h,i-j+h,i-j-h,i-j*h,i*j+h,i*j-h,i*j*h];let goal=pick(p);return f('Insert +, − or × into each gap. Count expressions hitting the target. No joining digits.','Try each pair of operators, multiplying before adding or subtracting.',s.slice(0,3)+' → '+goal,count(p,goal))}
+case 283:{let p=a.map(v=>v%4);return f('Move all zero tiles to the right. Preserve other values in order.','Write nonzeros first. Fill remaining slots with zeros.',join(p),join(p.filter(Boolean)).padEnd(6,'0'))}
+case 287:{let p=pick('12345');return f('Find the duplicated value among digits 1 to 5.','Treat each digit as a next position. The duplicate has two incoming paths.',join(shuffle('12345'+p)),p)}
+case 289:{let c=count(grid,'1')-Number(grid[4]);return f('Find the next center bit. Live survives with two or three neighbors. Dead wakes with three.','Count all eight surrounding cells before changing anything.',rows(grid),+(c===3||c===2&&grid[4]==='1'))}
+case 295:return f('Give the median of this stream after five arrivals.','Keep the two smaller values below the middle and two larger above.',ds.slice(0,5),sort(d.slice(0,5))[2])
+case 299:{let p=w.slice(0,3),q=w.slice(3),m=[...p].filter((v,i)=>v===q[i]).length;return f('Enter exact matches then misplaced matches together. Each letter scores at most once.','Remove exact matches first. Count shared remaining letters by frequency.',p+'/'+q,''+m+(sum([...'ABC'].map(v=>Math.min(count(p,v),count(q,v))))-m))}
+case 300:return f('Find the longest strictly rising subsequence length. Skips allowed.','For each position extend the best earlier run ending below it.',s,max(sub(a).filter(p=>p.every((v,i)=>!i||v>p[i-1])).map(p=>p.length)))
+
+default:throw Error('Missing '+id)
+}}
+

@@ -1,0 +1,6 @@
+<resources>
+ <style name="Launch" parent="@style/LogicGate">
+  <item name="android:windowSplashScreenBackground">#FAF8F5</item>
+  <item name="android:windowSplashScreenAnimatedIcon">@mipmap/launcher</item>
+ </style>
+</resources>
